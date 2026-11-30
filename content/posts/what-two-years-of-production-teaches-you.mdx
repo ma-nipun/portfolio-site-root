@@ -1,16 +1,61 @@
 export const metadata = {
   title: 'What two years of production teaches you',
-  date: 'OCT 05, 2024',
-  summary: 'The boring, repeatable habits that keep a real application running and users unbothered.',
+  date: 'OCT 05, 2026',
+  summary: 'The boring, repeatable habits that keep a real application running and users mostly unbothered.',
   tags: ['production', 'learning'],
 }
 
 # What two years of production teaches you
 
-The boring, repeatable habits that keep a real application running and users unbothered.
+When you get the chance to run a production application for your company, it’s a different kind of experience.
+It’s less about the exciting new features and more about the quiet, repeatable habits that keep the system running and the users from getting too annoyed.
+
+This is mainly less about tech stacks and more about how to stay effective without burning yourself out.
 
 ## Core Lessons
 
-1. **Boring is better:** Standard setups beat complex custom frameworks when debugging at 2 AM.
-2. **Log what matters:** Structure your logs so key events can be queried immediately.
-3. **Test recovery early:** Backups only count if you have tried restoring them.
+### 1. Focus on the right metrics
+
+100% uptime sounds great until you realize you have limited time and resources.
+In practice it is more useful to focus on minimizing the things that actually hurt:
+
+- **RPO** (Recovery Point Objective) — how much data can you afford to lose?
+- **RTO** (Recovery Time Objective) — how long can the system be down before it becomes a real problem?
+
+These two numbers force clearer conversations and better decisions than chasing perfect availability.
+
+### 2. Verify before you start fixing
+
+Users will sometimes report that “the app is slow.”
+Before diving into code, check the surrounding systems.
+One time it turned out another team was accidentally sending emails every 10 seconds, which overloaded the email service and made everything feel slow.
+
+The bug was not in our application. Jumping straight into debugging would have wasted hours.
+
+### 3. There will always be another deadline
+
+Deadlines never stop.
+When pressure is high, it is better to ship something stable and defendable than something fast and fragile.
+
+At the end of the day you can stand behind the reasoning: “I kept things stable.”
+That is usually a stronger position than “I finished it quickly but we had to roll it back.”
+
+### 4. Keep a trail of what you did
+
+When you are trying to close several tickets in a day, it is easy to move fast and skip the paperwork.
+Make sure changes are properly approved and recorded.
+
+Otherwise you can spend six hours implementing something only to roll it all back because the client (or another team) never fully understood or signed off on the requirement.
+
+A short written trail saves far more time than it costs.
+
+## Outcome
+
+Running the system for two years taught a few practical things:
+
+- How to manage a cloud host when the consequences are real (cost, availability, and actual users).
+- How to set up monitoring that gives useful signals instead of just noise.
+- How to keep a system stable enough that a $50K annual paper-based process could be moved to digital without constant firefighting.
+
+None of these are glamorous skills, but they compound.
+The boring habits are usually the ones that let you keep shipping without constantly putting out fires.

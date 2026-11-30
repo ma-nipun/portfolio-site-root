@@ -1,30 +1,37 @@
 export const metadata = {
   title: 'Tailscale ACLs: less network, more intent',
-  date: 'JAN 29, 2025',
-  summary: 'Reworking access rules so services are reachable by the right people, not just the right IPs.',
-  tags: ['security', 'networking'],
+  date: 'JAN 29, 2026',
+  summary: 'Reworking access rules so services are reachable only by the right devices, without opening ports or managing a traditional VPN.',
+  tags: ['security', 'networking', 'homelab'],
 }
 
 # Tailscale ACLs: less network, more intent
 
-Reworking access rules so services are reachable by the right people, not just the right IPs.
+I started using Tailscale as a simple alternative to the VPN server I previously ran for accessing my homelab.
+It proved useful more than once when the lab was unreachable because of power issues or ISP problems.
 
-## Context
+Once I got comfortable with it, Tailscale became my default way to reach my VPS as well.
+The result is straightforward: no need to open ports to the internet.
 
-When setting up home servers and private node infrastructure, standard IP-based firewall rules quickly become brittle as new devices join the mesh.
+I have only configured ACLs strictly for certain devices so far.
+Thanks to Tailscale’s least-privilege model, I don’t have to worry as much about the rules becoming too broad by accident.
 
-## The approach
+## The approach so far
 
-By leveraging Tailscale ACLs and tags, access control shifts from IP tracking to identity and tag-based rules.
+Things I have tested:
 
-```json
-{
-  "acls": [
-    { "action": "accept", "src": ["group:admin"], "dst": ["tag:server:*"] }
-  ]
-}
-```
+- **ACLs** — the main focus. Restricting access by device and user instead of by network location.
+- **Subnet Routing** — useful for reaching devices that cannot run the Tailscale client themselves.
+- **Custom DNS** — tried with limited success so far.
+
+## Still to explore
+
+- Exit Nodes
+- App Connectors
 
 ## Key takeaway
 
-Defining network permissions by intent rather than IP addresses drastically reduces maintenance overhead as your node ecosystem grows.
+There is still more to learn on the ACL side, but Tailscale is already a strong starting point for anyone who wants to reach homelab resources without constantly adjusting traditional network settings or exposing services to the public internet.
+
+The shift is less about “connecting networks” and more about declaring intent: which devices should be able to reach which services.
+That change in mindset has been the most useful part.
