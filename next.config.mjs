@@ -15,9 +15,6 @@ const nextConfig = {
   trailingSlash: true,
   basePath: basePath || undefined,
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     unoptimized: true,
   },

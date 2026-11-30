@@ -1,0 +1,57 @@
+export const metadata = {
+  title: 'This site is deliberately small',
+  date: 'DEC 01, 2026',
+  summary: 'Why the portfolio stays simple, what it is (and is not) trying to do, and how it fits with the rest of my setup.',
+  tags: ['portfolio', 'learning', 'homelab'],
+}
+
+# This site is deliberately small
+
+This portfolio is intentionally limited in scope.
+It is not meant to be a full personal brand platform, a content engine, or a showcase of every technology I have ever touched.
+
+It exists for three practical reasons:
+
+1. To keep a written record of decisions and projects
+2. To make it easier for future me to remember why something was built a certain way
+3. To have a clean, low-maintenance place that can live on free infrastructure today and move to the homelab later if needed
+
+## What the site is
+
+- A collection of short write-ups about things I have actually used or built
+- A place to link repositories and note the reasoning behind choices
+- Static enough that it does not demand constant attention
+- Flexible enough that it can eventually run on Proxmox or an Oracle Always Free instance without a major rewrite
+
+## What the site is not
+
+- A place for long-form essays every week
+- A complex application with authentication, databases, or frequent feature additions
+- Something that needs to look impressive at the cost of maintainability
+
+## Current stack and why
+
+The site started as a template generated on v0.dev and currently runs on Github pages (free on public repos).
+That combination was chosen for speed and zero ongoing cost, not because it is the final destination.
+
+The important part is that the structure stays simple.
+If I decide to self-host it later, the move should be mostly a matter of pointing a reverse proxy at static files or a lightweight container rather than rebuilding everything.
+
+## Design principles that apply here
+
+These are the same rules I try to follow in the rest of the lab:
+
+- Prefer written decisions over clever solutions
+- Keep the blast radius small
+- Avoid introducing moving parts that require regular care
+- Make it easy to understand months later
+
+The site itself is an exercise in those principles.
+
+## Looking ahead
+
+I may eventually move the site onto the Proxmox host or an Oracle Always Free VM.
+Until then, the current setup is good enough: free, reliable, and low-friction.
+
+The goal is not to have the most polished portfolio.
+The goal is to have a durable, honest record of what I tried and why.
